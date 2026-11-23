@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camnés Joyería · Black Friday UDLA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante y directo, como vitrina de joyería con precio de feria universitaria
+   IDEA: la vitrina de una joyería: fondo de arena, piezas bajo luz, etiqueta de precio
+   PICTURE: la foto del reloj en la arena de la portada del catálogo, grande
+   COLOUR and TYPE: arena, tinta café, acento dorado; Cormorant como el logo, Jost para leer
+   LAYOUT: portada con contador, vitrina de 4 piezas, cómo apartar, embajadores, preguntas */
+:root{color-scheme:light dark;
+--bg:light-dark(#f1ebe2,#16110d);--card:light-dark(#fbf8f3,#211a14);--ink:light-dark(#24180f,#f3ebe0);
+--soft:light-dark(#6d5a4a,#bba894);--line:light-dark(#dccfbf,#3a2f25);--gold:light-dark(#9a7226,#d9ad5b);
+--btn:light-dark(#24180f,#f3ebe0);--btnink:light-dark(#f8f2e9,#1a130e);--deep:light-dark(#24180f,#0d0a07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{font-size:28px;letter-spacing:.12em}.brand small{display:block;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.5em;font-weight:500;color:var(--soft);margin-top:2px}
+.ref{font-size:14px;color:var(--soft)}.ref b{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.lead{font-size:18px;color:var(--soft);max-width:34em;margin:18px 0 26px}
+.brands{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.brands a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--ink);border-radius:999px;padding:6px 18px;font-weight:600;letter-spacing:.06em;font-size:15px;text-decoration:none}
+.brands a:hover{background:var(--ink);color:var(--bg)}
+.brands a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.item figure a,.item h3 a,.mk a{text-decoration:none;color:inherit;display:block}
+.item figure a{height:100%}
+.more{font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none;margin-bottom:12px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.detail .pic{border-radius:20px;overflow:hidden;background:#f6f4f1;box-shadow:0 24px 60px -30px rgba(36,24,15,.45);position:relative}
+.detail .pic img{width:100%;display:block}
+.detail h1{font-size:clamp(40px,5.5vw,60px);margin:6px 0 14px}
+.detail .mk{font-size:15px}
+.detail ul{padding-left:20px;margin:18px 0 22px;color:var(--soft)}
+.detail li{margin:4px 0}
+.detail .price{font-size:52px}
+.detail .opts{margin:20px 0}
+.detail .cta{width:100%;max-width:420px}
+.detail .note{font-size:14px;color:var(--soft);margin-top:12px}
+.others{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.others{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.others{grid-template-columns:minmax(0,1fr)}}
+.brandgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:820px}
+@media(max-width:700px){.detail{grid-template-columns:minmax(0,1fr)}}
+.count{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center;min-width:70px}
+.count b{display:block;font:600 30px/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
+.count span{font-size:12px;color:var(--soft)}
+.count p{margin:0 0 4px;font-size:14px;color:var(--soft);flex-basis:100%}
+.shot{border-radius:20px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(36,24,15,.55);aspect-ratio:900/1125;background:var(--card)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--btn);color:var(--btnink);text-decoration:none;font-weight:600;border:0;font:600 16px Jost,sans-serif;cursor:pointer}
+.cta:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.cta svg{width:20px;height:20px;flex:none}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sechead h2{font-size:clamp(32px,4vw,44px)}
+.sechead p{margin:0;color:var(--soft)}
+.opts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+label{font-size:14px;color:var(--soft)}
+select,input{font:16px Jost,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.item figure{margin:0;position:relative;aspect-ratio:720/900;background:#f6f4f1}
+.item img{width:100%;height:100%;object-fit:cover;display:block}
+.sold{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,14,9,.55)}
+.sold span{font:700 34px "Cormorant Garamond",serif;color:#fff;border:2px solid #fff;padding:4px 18px;transform:rotate(-8deg);letter-spacing:.08em}
+.info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mk{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--gold)}
+.info h3{font-size:26px}
+.info p{margin:0;color:var(--soft);font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:12px}
+.price{font:700 30px/1 "Cormorant Garamond",serif;white-space:nowrap}
+.left{font-size:13px;color:var(--soft)}
+.item .cta{width:100%;margin-top:10px;padding:12px 14px;font-size:15px;white-space:nowrap;gap:8px}
+.item .cta[aria-disabled=true]{opacity:.45;pointer-events:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{border-top:2px solid var(--ink);padding-top:14px}
+.steps h3{font-size:26px;margin-bottom:6px}
+.steps p{margin:0;color:var(--soft)}
+.amb{background:var(--deep);color:#f3ebe0}
+.amb .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
+.amb h2{font-size:clamp(32px,4vw,44px)}
+.amb p{color:#cdbca8;max-width:36em}
+.amb .cta{background:#f3ebe0;color:#24180f}
+.amb .big{font:700 clamp(64px,10vw,110px)/1 "Cormorant Garamond",serif;color:#d9ad5b;text-align:center}
+.amb .big small{display:block;font:500 15px Jost,sans-serif;color:#cdbca8;margin-top:6px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+details p{margin:8px 0 0;color:var(--soft);max-width:60em}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel{display:none}.panel.on{display:block}
+.panel .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:720px}
+.panel .out{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.panel code{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;flex:1 1 280px;overflow-wrap:anywhere;font-size:14px}
+.msg{font-size:14px;color:var(--gold);min-height:20px;margin-top:8px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero,.amb .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.shot{max-height:420px;aspect-ratio:auto}}
+@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}.brand{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.item{transition:transform .25s ease}.item:hover{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">CAMNÉS<small>JOYERÍA</small></div>
+  <div class="ref" id="refTag" hidden>Te recomendó <b id="refName"></b></div>
+</header>
+
+<section class="band" id="detalle" hidden><div class="wrap" id="detalleIn"></div></section>
+
+<div id="home">
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>Black Friday <em>UDLA</em>: relojes de marca a $25</h1>
+    <p class="lead">Una sola unidad por modelo. Lo apartas por WhatsApp y te lo entregamos en tu campus, listo para usar o para regalar.</p>
+    <ul class="brands"><li><a href="#casio-clasico-dorado">CASIO</a></li><li><a href="#fossil-verde-azulado">FOSSIL</a></li><li><a href="#tomi">TOMI</a></li></ul>
+    <div class="count" id="count" aria-live="polite">
+      <p>La oferta termina el jueves 26 de noviembre a las 23:59</p>
+      <div><b id="cd">0</b><span>días</span></div><div><b id="ch">0</b><span>horas</span></div><div><b id="cm">0</b><span>min</span></div><div><b id="cs">0</b><span>seg</span></div>
+    </div>
+    <p style="margin-top:24px"><a class="cta" href="#vitrina-ancla" id="toGrid">Ver los 4 relojes</a></p>
+  </div>
+  <div class="shot"><img src="img/hero.jpg" alt="Reloj Casio dorado sobre la arena, portada del catálogo Black Friday de Camnés Joyería"></div>
+</div></section>
+
+<section class="band" id="vitrina-ancla" style="padding-top:8px"><div class="wrap">
+  <div class="sechead">
+    <div><h2>La vitrina</h2><p id="leftAll"></p></div>
+    <div class="opts">
+      <label for="campus">Entrega en</label>
+      <select id="campus"><option>Granados</option><option>UDLAPark</option><option>Colón</option><option>Queri</option></select>
+      <label for="code">Código de embajador</label>
+      <input id="code" placeholder="Opcional" maxlength="24" autocomplete="off" style="width:150px">
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sechead"><h2>Cómo apartar el tuyo</h2></div>
+  <ol class="steps">
+    <li><h3>Elige</h3><p>Toca "Apartar por WhatsApp" en el reloj que te guste. El mensaje sale escrito con el modelo y tu campus.</p></li>
+    <li><h3>Aparta con $5</h3><p>Por transferencia o DeUna. Así nadie más se lo lleva mientras coordinamos.</p></li>
+    <li><h3>Recíbelo en la U</h3><p>Te lo entregamos en tu campus y pagas los $20 restantes. Sin costo de envío.</p></li>
+  </ol>
+</div></section>
+
+<section class="band amb"><div class="wrap">
+  <div>
+    <h2>Gana dinero recomendando Camnés</h2>
+    <p>Te damos tu propio link con código. Cada reloj que se venda con tu código te deja $3 de comisión. Sin inversión, sin cargar stock.</p>
+    <a class="cta" id="ambBtn" href="#" target="_blank" rel="noopener">Quiero ser embajador</a>
+  </div>
+  <div class="big">$3<small>por cada reloj vendido con tu código</small></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sechead"><h2>Preguntas</h2></div>
+  <details><summary>¿Dónde entregan?</summary><p>En los campus Granados, UDLAPark, Colón y Queri. Coordinamos hora y lugar por WhatsApp.</p></details>
+  <details><summary>¿Cómo pago?</summary><p>Reservas con $5 por transferencia o DeUna y pagas el resto al recibir el reloj.</p></details>
+  <details><summary>¿Lo puedo regalar?</summary><p>Sí. Cada reloj va listo para regalar, ideal para Navidad o un aniversario.</p></details>
+  <details><summary>¿Hasta cuándo es el precio?</summary><p>Hasta el jueves 26 de noviembre a las 23:59, o hasta que se acabe cada modelo. Hay una unidad de cada uno.</p></details>
+</div></section>
+</div>
+
+<section class="band panel" id="panel"><div class="wrap">
+  <div class="sechead"><h2>Panel de embajadores</h2><p>Solo para ti: crea el link de cada embajador.</p></div>
+  <div class="box">
+    <label for="ambName">Nombre del embajador</label><br>
+    <input id="ambName" placeholder="Ej.: Ana Pérez" style="width:100%;margin-top:6px">
+    <div class="out"><code id="ambLink">Escribe un nombre</code><button class="cta" id="copyLink" type="button">Copiar link</button></div>
+    <div class="msg" id="copyMsg"></div>
+    <p style="color:var(--soft);font-size:14px;margin-bottom:0">El código es el nombre en minúsculas y sin espacios. Llega escrito en el mensaje de WhatsApp de cada cliente; anótalo en la columna Embajador del tablero de ventas.</p>
+  </div>
+</div></section>
+
+<footer><span>Camnés Joyería · Quito · WhatsApp 095 909 6501</span><span>Precios en dólares. Una unidad por modelo.</span></footer>
+
+<script>
+{
+/* ===== CONFIGURA AQUÍ ===== */
+const WHATSAPP = '593959096501';   // 095 909 6501
+const BASE_URL = ''; // vacío = usa el link actual de la web
+const WATCHES = [
+  {id:'casio-clasico-dorado', marca:'CASIO', m:'casio', nombre:'Clásico Dorado', ref:'MTP-1381G-9AV', img:'img/casio-clasico-dorado.jpg',
+   txt:'Esfera champán, brazalete bicolor, calendario día y fecha.', para:'El reloj de las prácticas, las entrevistas y las ocasiones formales.',
+   rasgos:['Esfera champán','Brazalete bicolor plateado y dorado','Calendario de día y fecha','Resistente al agua 50 m (WR 50M)'], vendido:false},
+  {id:'fossil-verde-azulado', marca:'FOSSIL', m:'fossil', nombre:'Verde Azulado', ref:'', img:'img/fossil-verde-azulado.jpg',
+   txt:'Tres subesferas, esfera verde azulada, brazalete metálico.', para:'Para el que quiere un reloj que nadie más tenga en su clase.',
+   rasgos:['Esfera verde azulada','Tres subesferas','Brazalete metálico'], vendido:false},
+  {id:'tomi-oro-rosa', marca:'TOMI', m:'tomi', nombre:'Oro Rosa', ref:'T-087', img:'img/tomi-oro-rosa.jpg',
+   txt:'Dos esferas superpuestas, caja oro rosa, correa negra.', para:'Un diseño que llama la atención, ideal para regalar.',
+   rasgos:['Dos esferas superpuestas','Caja en tono oro rosa','Correa negra'], vendido:false},
+  {id:'tomi-negro-azul', marca:'TOMI', m:'tomi', nombre:'Negro Azul', ref:'T-020', img:'img/tomi-negro-azul.jpg',
+   txt:'Esfera negra con detalles en azul, correa negra.', para:'Sobrio y elegante, va con todo: jean, terno o uniforme.',
+   rasgos:['Esfera negra con detalles en azul','Calendario de día y fecha','Correa negra'], vendido:false}
+];
+const END = Date.parse('2026-11-27T04:59:59Z'); // jueves 26, 23:59 en Quito
+/* ========================== */
+
+const $ = id => document.getElementById(id);
+const ROUTES = ['inicio','panel','casio','fossil','tomi','vitrina-ancla','settings','sidebar','customize','upgrade','downloads'];
+const clean = s => (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,24);
+const store = {get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const state = {code: store.get('camnes-ref'), campus: store.get('camnes-campus') || 'Granados'};
+const CAMPUS = ['Granados','UDLAPark','Colón','Queri'];
+const byId = id => WATCHES.find(w => w.id === id);
+const wa = text => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7s1.8 2.8 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3Z"/></svg>';
+
+function msgFor(w){
+  return 'Hola Camnés Joyería, quiero apartar el reloj ' + w.marca + ' ' + w.nombre + ' ($25) de Black Friday UDLA.\n'
+    + 'Entrega en: campus ' + state.campus + '\n'
+    + (state.code ? 'Código de embajador: ' + state.code.toUpperCase() + '\n' : '')
+    + '¿Cómo hago la reserva de $5?';
+}
+const btn = w => `<a class="cta" href="${w.vendido ? '#inicio' : wa(msgFor(w))}" target="_blank" rel="noopener" ${w.vendido ? 'aria-disabled="true" tabindex="-1"' : ''}>${waIcon}${w.vendido ? 'Vendido' : 'Apartar por WhatsApp'}</a>`;
+const soldTag = w => w.vendido ? '<div class="sold"><span>VENDIDO</span></div>' : '';
+
+function card(w){
+  return `<article class="item">
+    <figure><a href="#${w.id}" aria-label="Ver ${w.marca} ${w.nombre}"><img src="${w.img}" alt="Reloj ${w.marca} ${w.nombre}" loading="lazy"></a>${soldTag(w)}</figure>
+    <div class="info">
+      <div class="mk"><a href="#${w.m}">${w.marca}</a></div>
+      <h3><a href="#${w.id}">${w.nombre}</a></h3>
+      <p>${w.txt}</p>
+      <a class="more" href="#${w.id}">Ver el modelo</a>
+      <div class="row"><span class="price">$25</span><span class="left">${w.vendido ? 'Agotado' : 'Queda 1'}</span></div>
+      ${btn(w)}
+    </div>
+  </article>`;
+}
+
+const opts = (pre) => `<div class="opts">
+  <label for="${pre}campus">Entrega en</label>
+  <select id="${pre}campus" data-campus>${CAMPUS.map(c => `<option${c === state.campus ? ' selected' : ''}>${c}</option>`).join('')}</select>
+  <label for="${pre}code">Código de embajador</label>
+  <input id="${pre}code" data-code placeholder="Opcional" maxlength="24" autocomplete="off" style="width:150px" value="${state.code}">
+</div>`;
+
+function renderHome(){
+  const left = WATCHES.filter(w => !w.vendido).length;
+  $('leftAll').textContent = left ? 'Quedan ' + left + ' de 4. Una unidad por modelo.' : 'Se vendió todo. Gracias, UDLA.';
+  $('grid').innerHTML = WATCHES.map(card).join('');
+  $('campus').value = state.campus; $('code').value = state.code;
+}
+
+function renderDetail(w){
+  const others = WATCHES.filter(o => o.id !== w.id);
+  $('detalleIn').innerHTML = `
+    <a class="back" href="#inicio">&larr; Volver a la vitrina</a>
+    <div class="detail">
+      <div class="pic"><img src="${w.img}" alt="Catálogo Camnés: ${w.marca} ${w.nombre}">${soldTag(w)}</div>
+      <div>
+        <div class="mk">${w.marca}${w.ref ? ' · ' + w.ref : ''}</div>
+        <h1>${w.marca} ${w.nombre}</h1>
+        <p class="lead" style="margin:0">${w.para}</p>
+        <ul>${w.rasgos.map(r => `<li>${r}</li>`).join('')}</ul>
+        <div class="price">$25</div>
+        <p class="left" style="margin:6px 0 0">${w.vendido ? 'Agotado' : 'Precio Black Friday UDLA · queda 1 unidad'}</p>
+        ${opts('d')}
+        ${btn(w)}
+        <p class="note">Apartas con $5 por transferencia o DeUna y pagas los $20 restantes al recibirlo en tu campus.</p>
+      </div>
+    </div>
+    <div class="sechead" style="margin-top:48px"><h2>Otros modelos</h2></div>
+    <div class="grid others">${others.map(card).join('')}</div>`;
+}
+
+function renderBrand(m){
+  const list = WATCHES.filter(w => w.m === m);
+  $('detalleIn').innerHTML = `
+    <a class="back" href="#inicio">&larr; Volver a la vitrina</a>
+    <div class="sechead"><div><h2>${list[0].marca}</h2><p>${list.length} modelos, $25 cada uno.</p></div>${opts('b')}</div>
+    <div class="brandgrid">${list.map(card).join('')}</div>`;
+}
+
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const w = byId(h);
+  const brandList = WATCHES.filter(x => x.m === h);
+  $('panel').classList.toggle('on', h === 'panel');
+  if (!w && !ROUTES.includes(h) && clean(h).length >= 2) { state.code = clean(h); store.set('camnes-ref', state.code); }
+  $('refTag').hidden = !state.code; $('refName').textContent = state.code.toUpperCase();
+  let detail = null;
+  if (w) detail = () => renderDetail(w);
+  else if (brandList.length === 1) detail = () => renderDetail(brandList[0]);
+  else if (brandList.length > 1) detail = () => renderBrand(h);
+  if (detail) {
+    detail(); $('detalle').hidden = false; $('home').hidden = true;
+    document.title = (w ? w.marca + ' ' + w.nombre : (brandList[0] || {}).marca) + ' · Camnés Joyería';
+    window.scrollTo(0, 0);
+  } else {
+    $('detalle').hidden = true; $('home').hidden = false; renderHome();
+    document.title = 'Camnés Joyería · Black Friday UDLA';
+    if (h === 'inicio') $('vitrina-ancla').scrollIntoView();
+    if (h === 'panel') $('panel').scrollIntoView();
+  }
+}
+
+function tick(){
+  let s = Math.max(0, Math.floor((END - Date.now()) / 1000));
+  $('cd').textContent = Math.floor(s / 86400); s %= 86400;
+  $('ch').textContent = String(Math.floor(s / 3600)).padStart(2,'0'); s %= 3600;
+  $('cm').textContent = String(Math.floor(s / 60)).padStart(2,'0');
+  $('cs').textContent = String(s % 60).padStart(2,'0');
+}
+
+function refreshButtons(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const w = byId(h) || (WATCHES.filter(x => x.m === h).length === 1 ? WATCHES.find(x => x.m === h) : null);
+  document.querySelectorAll('.item').forEach(el => {
+    const id = el.querySelector('h3 a').getAttribute('href').slice(1), it = byId(id);
+    if (!it.vendido) el.querySelector('a.cta').href = wa(msgFor(it));
+  });
+  if (w && !w.vendido) { const b = document.querySelector('.detail a.cta'); if (b) b.href = wa(msgFor(w)); }
+  $('refTag').hidden = !state.code; $('refName').textContent = state.code.toUpperCase();
+}
+
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-campus], #campus')) { state.campus = e.target.value; store.set('camnes-campus', state.campus); refreshButtons(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-code], #code')) { state.code = clean(e.target.value); store.set('camnes-ref', state.code); refreshButtons(); }
+  if (e.target.id === 'ambName') updatePanel();
+});
+
+function updatePanel(){
+  const c = clean($('ambName').value);
+  const base = BASE_URL || (location.origin + location.pathname);
+  $('ambLink').textContent = c ? base + '#' + c : 'Escribe un nombre';
+  $('copyMsg').textContent = '';
+}
+$('copyLink').addEventListener('click', async () => {
+  if (!clean($('ambName').value)) { $('copyMsg').textContent = 'Primero escribe un nombre.'; return; }
+  try { await navigator.clipboard.writeText($('ambLink').textContent); $('copyMsg').textContent = 'Link copiado.'; }
+  catch(e) { $('copyMsg').textContent = 'No se pudo copiar. Selecciona el link y cópialo a mano.'; }
+});
+$('toGrid').addEventListener('click', e => { e.preventDefault(); $('vitrina-ancla').scrollIntoView({behavior:'smooth'}); });
+$('ambBtn').href = wa('Hola Camnés Joyería, quiero ser embajador y ganar $3 por cada reloj vendido con mi código. Mi nombre es: ');
+window.addEventListener('hashchange', route);
+
+route(); tick(); setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>
